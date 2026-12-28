@@ -1,28 +1,79 @@
 <!doctype html>
-<html lang="fr">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><title>Commander | Sans Gluten Food Solutions</title>
-<link rel="icon" href="https://sansglutenfoodsolutions.com/assets/sgfs-s-epi-final-20260919-224536.ico">
+<link rel="icon" href="/assets/sgfs-s-epi-final-20260919-224536.ico">
+<link href="/styles-v54.css" rel="stylesheet"><script defer src="/language-v54.js?v=54"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7f8f2;color:#17352a;font:16px/1.55 system-ui,-apple-system,Arial,sans-serif}header{background:#fff;border-bottom:5px solid #03492f;text-align:center;padding:16px}header img{width:min(280px,75vw)}main{max-width:960px;margin:34px auto;padding:0 18px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}.card{background:white;border:1px solid #dae3d8;border-radius:18px;padding:24px;box-shadow:0 6px 22px #063b2210}h1,h2{color:#003c29;line-height:1.2}h1{margin-top:0}label{display:block;font-weight:650;margin:14px 0 5px}input,select,button{width:100%;font:inherit;padding:12px;border:1px solid #b9c7bb;border-radius:9px}button{background:#03492f;color:white;border:0;font-weight:700;cursor:pointer;margin-top:12px}button:disabled{opacity:.5;cursor:wait}.points{margin-top:12px;max-height:300px;overflow:auto}.point{padding:12px;border:1px solid #dce4da;border-radius:10px;margin:8px 0;display:flex;gap:10px;align-items:flex-start}.point input{width:auto;margin-top:4px}.muted{color:#5b6d61;font-size:.92rem}.price{font-size:1.1rem}.total{font-size:1.3rem;font-weight:800}.error{color:#9f1d19;min-height:1.5em}.hidden{display:none}@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.order{padding:56px 20px 90px;background:linear-gradient(180deg,var(--cream) 0,#fff 520px)}
+.order *{box-sizing:border-box}
+.order-shell{width:min(100%,1180px);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.order-visual{position:sticky;top:96px}
+.order .mix-product-card{margin:0;width:100%;min-height:0;aspect-ratio:1/1;border:1px solid rgba(183,131,47,.34);border-radius:32px;background:#e7d4be url("/assets/sgfs-decor-cuisine-v1.webp") center/cover no-repeat;box-shadow:0 18px 48px rgba(13,90,61,.10)}
+.order .mix-product-image{flex:0 0 auto;width:118%;max-width:none;height:auto;filter:drop-shadow(4px 11px 12px rgba(57,39,24,.26))}
+.order-facts{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.order-facts li{padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green);font-size:.9rem;font-weight:650}
+.order h1{margin:10px 0 0;color:var(--green);font-size:clamp(2.4rem,4.6vw,3.7rem);line-height:.98;letter-spacing:-.055em;font-weight:720}
+.order h1 strong{display:block;margin-top:.16em;color:var(--gold);font-size:.62em;line-height:1.06;font-weight:690;letter-spacing:-.04em}
+.order-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:24px 0 0}
+.order-price b{color:var(--text);font-size:2.3rem;font-weight:720;letter-spacing:-.045em}
+.order-price span{color:var(--muted)}
+.order-card{margin-top:28px;padding:30px;border:1px solid var(--line);border-radius:28px;background:#fff;box-shadow:0 18px 48px rgba(13,90,61,.08)}
+.order-card h2{margin:0 0 16px;color:var(--text);font-size:1.3rem;line-height:1.2;letter-spacing:-.03em;font-weight:700}
+.order-block+.order-block{margin-top:26px;padding-top:26px;border-top:1px solid var(--line)}
+.order-qty{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.order-qty label{margin:0;font-weight:650}
+.order-qty small{display:block;margin-top:3px;color:var(--muted);font-size:.88rem;font-weight:400}
+.order-step{display:flex;align-items:center;flex:none;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--light)}
+.order-step button{width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--green);font-family:inherit;font-size:1.4rem;font-weight:600;line-height:1;cursor:pointer}
+.order-step button:hover{background:var(--green);color:#fff}
+.order-step input{width:50px;padding:0;border:0;background:none;color:var(--text);font-family:inherit;font-size:1.15rem;font-weight:700;line-height:1;text-align:center;appearance:textfield;-moz-appearance:textfield}
+.order-step input::-webkit-inner-spin-button,.order-step input::-webkit-outer-spin-button{appearance:none;margin:0}
+.order-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.order-fields label{display:block;font-size:.92rem;font-weight:650}
+.order-fields input{display:block;width:100%;min-height:50px;margin-top:7px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--text);font:inherit;font-size:1rem}
+.order :is(input,button,a):focus-visible{outline:3px solid rgba(212,170,89,.6);outline-offset:2px}
+.order-note{margin:14px 0 0;color:var(--muted);font-size:.92rem;line-height:1.5}
+.order-lines{margin:0}
+.order-lines div{display:flex;justify-content:space-between;gap:18px;padding:7px 0}
+.order-lines dt{color:var(--muted)}.order-lines dd{margin:0;font-weight:650;text-align:right}
+.order-lines .order-total{margin-top:8px;padding-top:16px;border-top:1px solid var(--line);align-items:baseline}
+.order-total dt{color:var(--text);font-weight:700}.order-total dd{color:var(--green);font-size:1.6rem;font-weight:720;letter-spacing:-.035em}
+.order-accept{display:flex;gap:12px;align-items:flex-start;margin-top:20px;color:var(--muted);font-size:.92rem;line-height:1.45;cursor:pointer}
+.order-accept input{flex:none;width:21px;height:21px;margin:0;accent-color:var(--green)}
+.order-accept a{color:var(--green);font-weight:650}
+.order .error{margin-top:16px;color:#9f1d19;font-size:.94rem}
+.order .error:empty{display:none}
+.order .error.info{padding:13px 16px;border-radius:14px;background:var(--cream);color:#7a5518}
+.order #pay,.order #search{width:100%;min-height:56px;margin-top:16px;cursor:pointer;font-size:1.05rem}
+.order #pay:disabled{background:#c9d5ce;color:#4f6158;cursor:not-allowed}
+.order-secure{margin:14px 0 0;text-align:center;color:var(--muted);font-size:.86rem}
+.order .points{margin-top:12px;max-height:300px;overflow:auto}
+.order .point{display:flex;gap:10px;padding:12px 14px;margin:8px 0;border:1px solid var(--line);border-radius:14px}
+.order .hidden{display:none}
+@media(max-width:900px){.order{padding:28px 18px 64px}.order-shell{grid-template-columns:minmax(0,1fr);gap:30px}.order-visual{position:static}.order .mix-product-card{border-radius:25px;aspect-ratio:1.25/1}.order .mix-product-image{width:92%}}
+@media(max-width:520px){.order-card{padding:22px 18px;border-radius:24px}.order-fields{grid-template-columns:1fr}}
 </style></head>
-<body><header><a href="/"><img src="https://sansglutenfoodsolutions.com/assets/sgfs-logo-horizontal-v26.png" alt="Sans Gluten Food Solutions"></a></header>
-<main><h1>Commander le Mix Universel BIO</h1><p>Carton de 6 sachets de 500 g.<span class="relais hidden"> Sélectionnez votre point Mondial Relay avant de payer.</span></p>
-<div class="grid"><section class="card"><h2>Votre commande</h2>
-<label for="qty">Nombre de cartons</label><input id="qty" type="number" min="1" max="20" value="1">
-<p class="muted">Un colis de 3,5 kg par carton<span class="relais hidden"> · livraison en Point Relais ou Locker Mondial Relay</span>.</p>
-<p class="usine hidden">L’adresse de livraison est demandée à l’étape de paiement.</p>
-<div class="relais hidden"><h2>Votre point relais</h2><label for="postal">Code postal de destination</label><input id="postal" inputmode="numeric" maxlength="5" autocomplete="postal-code">
-<label for="city">Ville *</label><input id="city" autocomplete="address-level2">
-<button id="search" type="button">Rechercher les points relais</button><div id="points" class="points"></div></div>
-<label><input id="accept" type="checkbox" style="width:auto"> J’accepte la <a href='/confidentialite' target='_blank' rel='noopener'>politique de confidentialité</a> pour le traitement de ma commande et sa livraison.</label>
-</section>
-<aside class="card"><h2>Récapitulatif</h2><p class="price">Mix Universel BIO : <strong>25,26 € TTC</strong> / carton (23,94 € HT)</p><p class="price"><span id="portNom">Livraison</span> : <strong id="port">—</strong></p><p class="total">Total : <span id="total">—</span></p>
-<p id="selected" class="muted relais hidden">Aucun point relais sélectionné.</p>
-<label>Prénom</label><input id="first" autocomplete="given-name"><label>Nom</label><input id="last" autocomplete="family-name">
-<label>E-mail</label><input id="email" type="email" autocomplete="email"><label>Téléphone</label><input id="phone" type="tel" autocomplete="tel">
-<div id="error" class="error" role="alert"></div><button id="pay" type="button" disabled>Payer avec Stripe</button>
-<p class="muted">Paiement sécurisé par Stripe. Le montant est calculé avant le paiement.</p></aside></div></main>
+<body id="top"><header class="site-header"><div class="nav-shell"><a aria-label="Accueil Sans Gluten Food Solutions" class="nav-logo" href="/"><img alt="Sans Gluten Food Solutions" height="194" src="/assets/sgfs-logo-horizontal-v26.png?v=40" width="621"/></a><button aria-controls="navLinks" aria-expanded="false" aria-label="Ouvrir le menu" class="nav-toggle" id="navToggle">☰</button><nav aria-label="Navigation principale" class="nav-links" id="navLinks"><a href="/mix-sans-gluten">Le mix</a><a href="/recettes">Recettes</a><a href="/professionnels">Professionnels</a><a aria-current="page" href="/commander/" style="font-weight:800;color:#c17b00">Commander</a><a href="/a-propos">À propos</a><div class="language-picker" title="Traduire le site"><span aria-hidden="true" class="language-flag">🇫🇷</span><select aria-label="Traduire le site" class="language-select" data-sgfs-language-safe="1" data-sgfs-lang-final="1"><option value="fr" selected>FR</option><option value="en">EN</option></select></div></nav></div></header>
+<main><section class="order"><div class="order-shell">
+<div class="order-visual"><figure class="mix-product-card"><img alt="Sachet de Mix Universel BIO sans gluten 500 g Sans Gluten Food Solutions" class="mix-product-image" fetchpriority="high" height="1086" src="/assets/sgfs-sachet-etiquette-500g.webp" width="1448"></figure>
+<ul class="order-facts"><li>Certifié BIO</li><li>5 ingrédients</li><li>Sans maïs</li><li>Sans légumineuses</li><li>Fabriqué en France</li></ul></div>
+<div><p class="eyebrow">Mix Universel BIO sans gluten · 500 g</p>
+<h1>Commandez votre mix.<strong>Par carton de 6 sachets.</strong></h1>
+<p class="order-price"><b>25,26 € TTC</b><span>le carton · 23,94 € HT, soit 3,99 € HT le sachet</span></p>
+<div class="order-card">
+<div class="order-block"><div class="order-qty"><label for="qty">Nombre de cartons<small>Un colis de 3,5 kg par carton</small></label>
+<div class="order-step"><button type="button" data-step="-1" aria-label="Retirer un carton">−</button><input id="qty" type="number" inputmode="numeric" min="1" max="20" value="1"><button type="button" data-step="1" aria-label="Ajouter un carton">+</button></div></div></div>
+<div class="order-block relais hidden"><h2>Votre point relais</h2><div class="order-fields"><label>Code postal<input id="postal" inputmode="numeric" maxlength="5" autocomplete="postal-code"></label><label>Ville<input id="city" autocomplete="address-level2"></label></div>
+<button id="search" class="button button-ghost" type="button">Rechercher les points relais</button><div id="points" class="points"></div><p id="selected" class="order-note">Aucun point relais sélectionné.</p></div>
+<div class="order-block"><h2>Vos coordonnées</h2><div class="order-fields"><label>Prénom<input id="first" autocomplete="given-name"></label><label>Nom<input id="last" autocomplete="family-name"></label><label>E-mail<input id="email" type="email" autocomplete="email"></label><label>Téléphone<input id="phone" type="tel" autocomplete="tel"></label></div>
+<p class="order-note usine hidden">L’adresse de livraison est demandée à l’étape de paiement.</p></div>
+<div class="order-block"><h2>Récapitulatif</h2><dl class="order-lines"><div><dt>Carton de 6 sachets</dt><dd>25,26 € TTC</dd></div><div><dt id="portNom">Livraison</dt><dd id="port">—</dd></div><div class="order-total"><dt>Total</dt><dd id="total">—</dd></div></dl>
+<label class="order-accept"><input id="accept" type="checkbox"><span>J’accepte la <a href="/confidentialite" target="_blank" rel="noopener">politique de confidentialité</a> pour le traitement de ma commande et sa livraison.</span></label>
+<div id="error" class="error" role="alert"></div><button id="pay" class="button button-primary" type="button" disabled>Payer avec Stripe</button>
+<p class="order-secure">Paiement sécurisé par Stripe. Le montant est calculé avant le paiement.</p></div>
+</div></div></div></section></main>
+<footer><div class="footer-inner"><div class="footer-brand"><img alt="Sans Gluten Food Solutions" class="footer-logo" height="194" src="/assets/sgfs-logo-horizontal-v26.png?v=40" width="621"/></div><small>© <span id="year"></span> Sans Gluten Food Solutions. Tous droits réservés.</small><div class="footer-links"><a href="/en/" hreflang="en">English / Europe</a><a href="/confidentialite">Confidentialité</a><a href="mailto:contact@sansglutenfoodsolutions.com">Contact</a><a href="https://www.facebook.com/profile.php?id=61596875529606">Facebook</a><a href="https://www.instagram.com/sansglutenfoodsolutions/">Instagram</a><a class="back-to-top" href="#top">↑ Haut de page</a></div></div></footer>
+<script src="/app-v52.js" type="module"></script>
 <script src="/sgfs-checkout-config.js"></script><script>
 (()=>{const api=window.SGFS_CHECKOUT_API_URL,qty=document.querySelector('#qty'),total=document.querySelector('#total'),points=document.querySelector('#points'),error=document.querySelector('#error'),pay=document.querySelector('#pay'),accept=document.querySelector('#accept');let selected=null,option=null,relais=null,port=null;
 const money=n=>(n/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
@@ -33,6 +84,8 @@ document.querySelector('#search').onclick=async()=>{error.textContent='';points.
 try{const r=await fetch(api+'/service-points?postal_code='+encodeURIComponent(postal)+'&city='+encodeURIComponent(city));const j=await r.json();if(!r.ok)throw new Error(j.message||'Recherche indisponible');if(!j.service_points.length){points.textContent='Aucun point Mondial Relay trouvé.';return}
 j.service_points.forEach(p=>{const label=document.createElement('label');label.className='point';const radio=document.createElement('input');radio.type='radio';radio.name='relay';radio.onchange=async()=>{selected=p;option=null;document.querySelector('#selected').textContent=p.name+' — '+p.address+', '+p.postal_code+' '+p.city;error.textContent='Vérification du tarif et du service…';validate();try{const rr=await fetch(api+'/shipping-option',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_point_id:p.id,postal_code:postal,city,quantity:Number(qty.value)})});const jj=await rr.json();if(!rr.ok)throw new Error(jj.message);option=jj.shipping_option_code;error.textContent='';validate()}catch(e){error.textContent=e.message;selected=null;validate()}};label.append(radio,document.createTextNode(' '+p.name+' — '+p.address+', '+p.postal_code+' '+p.city+' ('+(p.kind==='locker'?'Locker':'Point Relais')+')'));points.append(label)})}catch(e){error.textContent=e.message}}
 pay.onclick=async()=>{pay.disabled=true;error.textContent='Création du paiement sécurisé…';try{const r=await fetch(api+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({quantity:Number(qty.value),customer:{first:document.querySelector('#first').value,last:document.querySelector('#last').value,email:document.querySelector('#email').value,phone:document.querySelector('#phone').value},...(relais?{postal_code:document.querySelector('#postal').value.trim(),city:document.querySelector('#city').value.trim(),service_point_id:selected.id,shipping_option_code:option}:{})})});const j=await r.json();if(!r.ok)throw new Error(j.message||'Paiement indisponible');location.assign(j.url)}catch(e){error.textContent=e.message;validate()}}
-async function mode(){try{const r=await fetch(api+'/shop-config');const j=await r.json();if(!r.ok)throw new Error(j.message);relais=j.relay===true;port=Number.isInteger(j.delivery_cents)?j.delivery_cents:null;document.querySelectorAll(relais?'.relais':'.usine').forEach(x=>x.classList.remove('hidden'));document.querySelector('#portNom').textContent=relais?'Mondial Relay':'Livraison';document.querySelector('#port').textContent=port===null?'tarif à venir':port===0?'offerte':money(port)+' TTC / carton';if(port===null)error.textContent='Le tarif de livraison est en cours de configuration.';recalc()}catch(e){error.textContent=e.message||'Boutique momentanément indisponible. Rechargez la page.'}}
+async function mode(){try{const r=await fetch(api+'/shop-config');const j=await r.json();if(!r.ok)throw new Error(j.message);relais=j.relay===true;port=Number.isInteger(j.delivery_cents)?j.delivery_cents:null;document.querySelectorAll(relais?'.relais':'.usine').forEach(x=>x.classList.remove('hidden'));document.querySelector('#portNom').textContent=relais?'Mondial Relay':'Livraison';document.querySelector('#port').textContent=port===null?'tarif à venir':port===0?'offerte':money(port)+' TTC / carton';error.classList.toggle('info',port===null);if(port===null)error.textContent='Le tarif de livraison est en cours de configuration.';recalc()}catch(e){error.textContent=e.message||'Boutique momentanément indisponible. Rechargez la page.'}}
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{qty.value=(Number(qty.value)||1)+Number(b.dataset.step);recalc()});
 recalc();mode()})();
-</script></body></html>
+</script>
+</body></html>
