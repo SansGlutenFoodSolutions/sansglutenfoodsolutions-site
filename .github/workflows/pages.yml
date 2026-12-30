@@ -28,10 +28,27 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Prepare public site without backup files
+        shell: bash
+        run: |
+          set -euo pipefail
+          site_dir="$RUNNER_TEMP/sgfs-pages-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          mkdir -p "$site_dir"
+          rsync -a --exclude='*.bak*' public/ "$site_dir/"
+          test -z "$(find "$site_dir" -type f -name '*.bak*' -print -quit)"
+          diff -u <(cd public && find . -type f ! -name '*.bak*' -print | sort) <(cd "$site_dir" && find . -type f -print | sort)
+          while IFS= read -r -d '' source; do
+            cmp -s "$source" "$site_dir/${source#public/}"
+          done < <(find public -type f ! -name '*.bak*' -print0)
+          for file in index.html 404.html robots.txt sitemap.xml commander/index.html; do
+            test -f "$site_dir/$file"
+          done
+          echo "Public staging verified; backup files excluded."
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./public
+          path: ${{ runner.temp }}/sgfs-pages-${{ github.run_id }}-${{ github.run_attempt }}
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Wait for Pages artifact metadata
